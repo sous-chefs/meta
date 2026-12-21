@@ -3,7 +3,8 @@
 
 set REPOS apt ark atom autofs bind bot-trainer bsdcpio certificate chef_auto_accumulator chef_ca chrony cinc-omnibus confluence consul control_groups
 
-set COMMIT_MSG_TITLE "feat(ci): migrate to reusable workflows v4.1.0"
+# create-prs.fish derives the PR title from this commit. Use a non-release type.
+set COMMIT_MSG_TITLE "ci: migrate to reusable workflows v4.1.0"
 set COMMIT_MSG_BODY \
     "Update ci.yml to use lint-unit workflow v4.1.0" \
     "Add conventional-commits workflow for PR validation" \

@@ -14,6 +14,8 @@ NC='\033[0m'
 ORG="sous-chefs"
 WORKFLOW_VERSION="5.0.3"
 BRANCH_NAME="release-pipeline"
+# Keep workflow maintenance out of cookbook releases, including squash merges.
+WORKFLOW_TITLE="ci: update workflows to use release pipeline"
 
 # Check arguments
 if [ $# -eq 0 ]; then
@@ -276,7 +278,7 @@ echo -e "${YELLOW}[8/9] Committing changes...${NC}"
 git add .github/workflows/ .release-please-manifest.json release-please-config.json .markdownlint-cli2.yaml CHANGELOG.md 2>/dev/null || true
 # Also add any files modified by linters
 git add . 2>/dev/null || true
-git commit -s -m "fix(ci): Update workflows to use release pipeline"
+git commit -s -m "$WORKFLOW_TITLE"
 git push -u origin "$BRANCH_NAME"
 echo -e "${GREEN}✓ Changes pushed to $BRANCH_NAME${NC}"
 echo ""
@@ -286,7 +288,7 @@ echo -e "${YELLOW}[9/9] Creating pull request...${NC}"
 
 # Try to create PR, or get existing PR URL
 PR_OUTPUT=$(gh pr create \
-  --title "fix(ci): Update workflows to use release pipeline" \
+  --title "$WORKFLOW_TITLE" \
   --body "Updates workflows to @${WORKFLOW_VERSION}.
 
 ## Changes
