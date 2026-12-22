@@ -47,3 +47,6 @@ Policyfile.lock.json
 # vagrant stuff
 .vagrant/
 .vagrant.d/
+
+# Local Swamp run history
+.swamp/
